@@ -1,0 +1,13 @@
+{
+    "commentTranslate.targetLanguage": "es",
+    "files.exclude": {
+        "out": true,
+        "bin": true
+    },
+    "files.watcherExclude": {
+        "**/out/**": true,
+        "**/bin/**": true
+    },
+    "java.project.sourcePaths": ["src"],
+    "java.project.outputPath": "out"
+}
