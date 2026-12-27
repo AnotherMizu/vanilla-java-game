@@ -8,21 +8,21 @@ import game.engine.KeyHandler;
  * Player
  */
 public class Player {
-  public int x, y, velY, velX;
+  public int x, y, velY = 10, velX = 10;
   public int ancho = 16, alto = 16;
   public boolean enSuelo;
   public int color = 0xffd700;
   public int[] pixels;
 
-  public final int FUERZA_SALTO = 10;
+  public final int FUERZA_SALTO = 20;
   public final int GRAVEDAD_CAIDA = 1;
   public final int GRAVEDAD_SUBIDA = 1;
-  public final int VEL_MAX_CAIDA = 1;
+  public final int VEL_MAX_CAIDA = 10;
 
   public Player(int x, int y) {
     this.x = x;
     this.y = y;
-    pixels = new int[ancho * alto];
+    pixels = new int[this.ancho * this.alto];
     this.enSuelo = true;
     Arrays.fill(this.pixels, this.color);
   }
@@ -40,10 +40,10 @@ public class Player {
 
   public void moverHorizontal(KeyHandler input) {
     if (input.izquierda()) {
-      this.x--;
+      this.x -= this.velX;
     }
     if (input.derecha()) {
-      this.x++;
+      this.x += this.velX;
     }
   }
 
@@ -68,8 +68,8 @@ public class Player {
 
   public void moverColisionarEnY(KeyHandler input) {
     this.y += this.velY;
-    if (this.y >= 100) {
-      this.y = 100;
+    if (this.y >= 500) {
+      this.y = 500;
       this.enSuelo = true;
       this.velY = 0;
     }

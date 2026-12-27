@@ -27,7 +27,7 @@ public class GamePanel extends JPanel implements Runnable {
   static final int SCREEN_HEIGTH = TILE_SIZE * MAX_SCREEN_ROW;
 
   static final int FPS = 60;
-  static final long STEP = 1_000_000_000L / FPS; // 60 TPS
+  static final double STEP = 1_000_000_000.0 / FPS; // 60 TPS
 
   KeyHandler keyH = new KeyHandler();
   Thread gameThread;
@@ -50,22 +50,36 @@ public class GamePanel extends JPanel implements Runnable {
 
   @Override
   public void run() {
-    double nextDrawTime = System.nanoTime() + STEP;
-    while (gameThread != null) {
-      update();
-      repaint();
+    double delta = 0;
+    long lastTime = System.nanoTime();
+    long currentTime;
+    long timer = 0;
+    int drawCount = 0;
 
-      double remainingTime = nextDrawTime - System.nanoTime();
-      remainingTime = remainingTime / 1_000_000_000L;
-      if (remainingTime < 0) {
-        remainingTime = 0;
+    while (gameThread != null) {
+      currentTime = System.nanoTime();
+      delta += (currentTime - lastTime) / STEP;
+      timer += (currentTime - lastTime);
+      lastTime = currentTime;
+
+      if (delta >= 1) {
+        update();
+        repaint();
+        delta--;
+        drawCount++;
+      } else {
+        try {
+          long sleepNs = (long) ((1 - delta) * STEP);
+          Thread.sleep(sleepNs / 1_000_000, (int) (sleepNs % 1_000_000));
+        } catch (Exception e) {
+          Thread.currentThread().interrupt();
+        }
       }
 
-      try {
-        Thread.sleep((long) remainingTime);
-        nextDrawTime += STEP;
-      } catch (InterruptedException e) {
-        e.printStackTrace();
+      if (timer >= 1_000_000_000L) {
+        System.out.println("FPS: " + drawCount);
+        drawCount = 0;
+        timer = 0;
       }
     }
   }
