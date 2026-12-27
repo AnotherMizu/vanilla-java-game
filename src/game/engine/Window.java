@@ -4,6 +4,8 @@ import javax.swing.JFrame;
 
 /**
  * Window
+ * Inicializa la ventana del juego con sus propiedades y nombre
+ * Aquí se definirá también el icono
  */
 public class Window extends JFrame {
   // Inicializa la ventana con sus propiedades
@@ -12,6 +14,5 @@ public class Window extends JFrame {
     this.setResizable(false);
     this.setTitle("Game title");
     this.setLocationRelativeTo(null);
-    this.setVisible(true);
   }
 }

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tileset version="1.10" tiledversion="1.11.2" name="test" tilewidth="16" tileheight="16" tilecount="180" columns="18">
+ <image source="test_tiles.png" width="288" height="160"/>
+ <tile id="0" type="solid"/>
+ <tile id="1" type="solid"/>
+ <tile id="18" type="solid"/>
+ <tile id="19" type="solid"/>
+ <tile id="20" type="solid"/>
+ <tile id="21" type="solid"/>
+ <tile id="22" type="solid"/>
+ <tile id="23" type="solid"/>
+ <tile id="24" type="solid"/>
+ <tile id="26" type="solid"/>
+ <tile id="27" type="solid"/>
+ <tile id="36" type="solid"/>
+ <tile id="38" type="solid"/>
+ <tile id="39" type="solid"/>
+ <tile id="40" type="solid"/>
+ <tile id="41" type="solid"/>
+ <tile id="42" type="solid"/>
+ <tile id="44" type="solid"/>
+ <tile id="45" type="solid"/>
+ <tile id="46" type="solid"/>
+ <tile id="54" type="solid"/>
+ <tile id="55" type="solid"/>
+ <tile id="56" type="solid"/>
+ <tile id="66" type="spike"/>
+ <tile id="67" type="spike"/>
+ <tile id="68" type="spike"/>
+ <tile id="69" type="spike"/>
+ <tile id="70" type="spike"/>
+ <tile id="71" type="spike"/>
+ <tile id="126" type="platform"/>
+ <tile id="127" type="platform"/>
+ <tile id="128" type="platform"/>
+ <tile id="129" type="platform"/>
+ <tile id="130" type="platform"/>
+ <tile id="131" type="platform"/>
+ <tile id="162" type="platform"/>
+ <tile id="163" type="platform"/>
+ <tile id="164" type="platform"/>
+</tileset>

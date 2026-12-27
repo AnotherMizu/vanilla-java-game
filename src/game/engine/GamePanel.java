@@ -32,15 +32,17 @@ public class GamePanel extends JPanel implements Runnable {
   KeyHandler keyH = new KeyHandler();
   Thread gameThread;
   Player player;
+  Map map;
 
-  public GamePanel() {
+  public GamePanel(Map map) {
+    this.map = map;
     this.player = new Player(10, 50);
     this.setPreferredSize(new Dimension(SCREEN_WIDTH, SCREEN_HEIGTH));
     this.setBackground(Color.black);
     this.setDoubleBuffered(true);
     this.addKeyListener(keyH);
     this.setFocusable(true);
-    this.requestFocusInWindow();
+    System.out.println(map.layers.toString());
   }
 
   public void startGameThread() {

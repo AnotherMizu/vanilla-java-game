@@ -1,18 +1,20 @@
 import game.engine.GamePanel;
+import game.engine.Map;
 import game.engine.Window;
 
 /**
  * Main
- *
- * Inicializa la ventana del juego con sus propiedades y nombre
- * Aquí se definirá también el icono
  */
 public class Main {
   public static void main(String[] args) throws Exception {
     Window window = new Window();
-    GamePanel gamePanel = new GamePanel();
+    Map map = new Map("ass/maps/map_01.tmx");
+    GamePanel gamePanel = new GamePanel(map);
+
     window.add(gamePanel);
     window.pack();
+    window.setVisible(true);
+    gamePanel.requestFocusInWindow();
     gamePanel.startGameThread();
   }
 }

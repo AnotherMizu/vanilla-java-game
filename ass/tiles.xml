@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <tileset version="1.10" tiledversion="1.11.2" name="test" tilewidth="16" tileheight="16" tilecount="180" columns="18">
- <image source="tileset.png" width="288" height="160"/>
+ <image source="tilesets/test_tiles.png" width="288" height="160"/>
  <tile id="0" type="solid"/>
  <tile id="1" type="solid"/>
  <tile id="18" type="solid"/>
