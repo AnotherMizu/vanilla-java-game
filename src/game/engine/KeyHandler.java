@@ -1,17 +1,17 @@
 package game.engine;
 
-import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 
 /**
- * Input.
+ * KeyHandler
  *
  * Define teclas específicas como izquierda y derecha y proporciona metodos para
  * saber si están siendo presinadas en el update.
  *
  * Aquí se añadirán las teclas necesarias
  */
-public class Input extends KeyAdapter {
+public class KeyHandler implements KeyListener {
   boolean[] fisico = new boolean[256];
   boolean[] antes = new boolean[256];
   boolean[] ahora = new boolean[256];
@@ -24,6 +24,10 @@ public class Input extends KeyAdapter {
   @Override
   public void keyReleased(KeyEvent e) {
     set(e.getKeyCode(), false);
+  }
+
+  @Override
+  public void keyTyped(KeyEvent e) {
   }
 
   private void set(int code, boolean val) {
@@ -43,6 +47,11 @@ public class Input extends KeyAdapter {
 
   private boolean presionada(int code) {
     return ahora[code] && !antes[code];
+  }
+
+  public boolean quit() {
+    System.out.println("QUIT");
+    return presionada(KeyEvent.VK_Q);
   }
 
   public boolean izquierda() {
