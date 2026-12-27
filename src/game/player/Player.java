@@ -2,10 +2,10 @@ package game.player;
 
 import java.util.Arrays;
 
-import game.engine.Input;
+import game.engine.KeyHandler;
 
 /**
- * Player.
+ * Player
  */
 public class Player {
   public int x, y, velY, velX;
@@ -27,7 +27,7 @@ public class Player {
     Arrays.fill(this.pixels, this.color);
   }
 
-  public void update(Input input) {
+  public void update(KeyHandler input) {
     moverHorizontal(input);
     saltar(input);
     aplicarGravedad(input);
@@ -38,7 +38,7 @@ public class Player {
     return this.pixels[y * this.ancho + x];
   }
 
-  public void moverHorizontal(Input input) {
+  public void moverHorizontal(KeyHandler input) {
     if (input.izquierda()) {
       this.x--;
     }
@@ -47,18 +47,18 @@ public class Player {
     }
   }
 
-  public void saltar(Input input) {
+  public void saltar(KeyHandler input) {
     if (!this.enSuelo) {
       return;
     }
-    
+
     if (input.saltoPresionado()) {
       this.velY = -FUERZA_SALTO;
       this.enSuelo = false;
     }
   }
 
-  public void aplicarGravedad(Input input) {
+  public void aplicarGravedad(KeyHandler input) {
     boolean subiendoConBoton = this.velY < 0 && input.saltoMantenido();
     this.velY += subiendoConBoton ? GRAVEDAD_SUBIDA : GRAVEDAD_CAIDA;
     if (this.velY > VEL_MAX_CAIDA) {
@@ -66,7 +66,7 @@ public class Player {
     }
   }
 
-  public void moverColisionarEnY(Input input) {
+  public void moverColisionarEnY(KeyHandler input) {
     this.y += this.velY;
     if (this.y >= 100) {
       this.y = 100;
