@@ -1,12 +1,12 @@
 package game.engine;
 
-import java.util.ArrayList;
-
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
 /**
  * Tileset
+ *
+ * La lista de tiles con sus ids para cargarlos en memoria desde un archivo CSV
  */
 public class Tileset {
   /**
@@ -21,25 +21,21 @@ public class Tileset {
 
   public Tileset(String filePath) {
     try {
-      Initialize(filePath);
+      Element root = null;
+      root = Utils.loadXML(filePath);
+
+      System.out.println(root.getAttribute("name"));
+      NodeList tiles = root.getElementsByTagName("tile");
+      for (int i = 0; i < tiles.getLength(); i++) {
+        Element t = (Element) tiles.item(i);
+
+        int id = Integer.parseInt(t.getAttribute("id"));
+        String tipe = t.getAttribute("type");
+
+        System.out.printf("%d: %s %n", id, tipe);
+      }
     } catch (Exception e) {
       System.err.println(e.getMessage());
-    }
-  }
-
-  public static void Initialize(String filePath) throws Exception {
-    Element root = null;
-    root = Utils.loadXML(filePath);
-
-    System.out.println(root.getAttribute("name"));
-    NodeList tiles = root.getElementsByTagName("tile");
-    for (int i = 0; i < tiles.getLength(); i++) {
-      Element t = (Element) tiles.item(i);
-
-      int id = Integer.parseInt(t.getAttribute("id"));
-      String tipe = t.getAttribute("type");
-
-      System.out.printf("%d: %s %n", id, tipe);
     }
   }
 }

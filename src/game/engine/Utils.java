@@ -8,6 +8,8 @@ import org.w3c.dom.Element;
 
 /**
  * Utils
+ *
+ * Funciones genericas que pueden ser útiles para muchas clases
  */
 public class Utils {
   public static Element loadXML(String filePath) throws Exception {

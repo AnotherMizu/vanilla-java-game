@@ -1,5 +1,5 @@
+import game.Game;
 import game.engine.GamePanel;
-import game.engine.Map;
 import game.engine.Window;
 
 /**
@@ -7,14 +7,15 @@ import game.engine.Window;
  */
 public class Main {
   public static void main(String[] args) throws Exception {
-    Window window = new Window();
-    Map map = new Map("ass/maps/map_01.tmx");
-    GamePanel gamePanel = new GamePanel(map);
+    Game game = new Game();
+    GamePanel panel = new GamePanel(game);
 
-    window.add(gamePanel);
+    Window window = new Window();
+    window.add(panel);
     window.pack();
     window.setVisible(true);
-    gamePanel.requestFocusInWindow();
-    gamePanel.startGameThread();
+
+    panel.requestFocusInWindow();
+    panel.startGameThread();
   }
 }
