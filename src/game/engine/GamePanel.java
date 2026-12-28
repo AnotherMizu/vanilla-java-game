@@ -7,40 +7,26 @@ import java.awt.Graphics2D;
 
 import javax.swing.JPanel;
 
-import game.player.Player;
+import game.Game;
 
 /**
  * GamePanel
  *
- * Aquí se inicializa la ventana del juego.
+ * Inicializa la ventana donde se dibuja el juego y maneja el loop del tiempo
+ * se asegura que todo se dibuje cada Game.FPS (60 FPS)
  */
 public class GamePanel extends JPanel implements Runnable {
-  // Screen settings
-  static final int ORIGINAL_TILE_SIZE = 16; // 16x16 tile
-  static final int SCALE = 4;
-  static final int TILE_SIZE = ORIGINAL_TILE_SIZE * SCALE;
-
-  static final int MAX_SCREEN_COL = 16;
-  static final int MAX_SCREEN_ROW = 12;
-
-  static final int SCREEN_WIDTH = TILE_SIZE * MAX_SCREEN_COL;
-  static final int SCREEN_HEIGTH = TILE_SIZE * MAX_SCREEN_ROW;
-
-  static final int FPS = 60;
-  static final double STEP = 1_000_000_000.0 / FPS; // 60 TPS
-
-  KeyHandler keyH = new KeyHandler();
   Thread gameThread;
-  Player player;
 
-  public GamePanel() {
-    this.player = new Player(10, 50);
-    this.setPreferredSize(new Dimension(SCREEN_WIDTH, SCREEN_HEIGTH));
+  Game game;
+
+  public GamePanel(Game game) {
+    this.game = game;
+    this.setPreferredSize(new Dimension(Game.SCREEN_WIDTH, Game.SCREEN_HEIGTH));
     this.setBackground(Color.black);
     this.setDoubleBuffered(true);
-    this.addKeyListener(keyH);
+    this.addKeyListener(game.keyH);
     this.setFocusable(true);
-    this.requestFocusInWindow();
   }
 
   public void startGameThread() {
@@ -58,18 +44,18 @@ public class GamePanel extends JPanel implements Runnable {
 
     while (gameThread != null) {
       currentTime = System.nanoTime();
-      delta += (currentTime - lastTime) / STEP;
+      delta += (currentTime - lastTime) / Game.STEP;
       timer += (currentTime - lastTime);
       lastTime = currentTime;
 
       if (delta >= 1) {
-        update();
+        game.update();
         repaint();
         delta--;
         drawCount++;
       } else {
         try {
-          long sleepNs = (long) ((1 - delta) * STEP);
+          long sleepNs = (long) ((1 - delta) * Game.STEP);
           Thread.sleep(sleepNs / 1_000_000, (int) (sleepNs % 1_000_000));
         } catch (Exception e) {
           Thread.currentThread().interrupt();
@@ -84,16 +70,12 @@ public class GamePanel extends JPanel implements Runnable {
     }
   }
 
-  public void update() {
-    keyH.update();
-    player.update(keyH);
-  }
-
+  @Override
   public void paintComponent(Graphics g) {
     super.paintComponent(g);
     Graphics2D g2 = (Graphics2D) g;
     g2.setColor(Color.white);
-    g2.fillRect(player.x, player.y, TILE_SIZE, TILE_SIZE);
+    game.draw(g2);
     g2.dispose();
   }
 }

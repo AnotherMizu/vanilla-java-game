@@ -7,8 +7,7 @@ import java.awt.event.KeyListener;
  * KeyHandler
  *
  * Define teclas específicas como izquierda y derecha y proporciona metodos para
- * saber si están siendo presinadas en el update.
- *
+ * saber si están siendo presinadas en el update
  * Aquí se añadirán las teclas necesarias
  */
 public class KeyHandler implements KeyListener {
