@@ -68,8 +68,8 @@ public class Player {
 
   public void moverColisionarEnY(KeyHandler input) {
     this.y += this.velY;
-    if (this.y >= 500) {
-      this.y = 500;
+    if (this.y >= 300) {
+      this.y = 300;
       this.enSuelo = true;
       this.velY = 0;
     }

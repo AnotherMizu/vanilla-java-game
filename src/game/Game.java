@@ -17,12 +17,15 @@ import game.player.Player;
 public class Game {
   // Screen settings
   public static final int ORIGINAL_TILE_SIZE = 16; // 16x16 tile
-  public static final int SCALE = 4;
+  public static final int SCALE = 2;
   public static final int TILE_SIZE = ORIGINAL_TILE_SIZE * SCALE;
 
-  public static final int MAX_SCREEN_COL = 16;
-  public static final int MAX_SCREEN_ROW = 12;
+  public static final int MAX_SCREEN_COL = 20;
+  public static final int MAX_SCREEN_ROW = 15;
 
+  // TODO: no me gusta mucho que esto esté definido por filas y columnas, tal vez
+  // dejar que la ventana sea de cualquier tamaño y aumentar la SCALE para que
+  // coincida??
   public static final int SCREEN_WIDTH = TILE_SIZE * MAX_SCREEN_COL;
   public static final int SCREEN_HEIGTH = TILE_SIZE * MAX_SCREEN_ROW;
 
@@ -52,20 +55,27 @@ public class Game {
   }
 
   public void draw(Graphics2D g) {
-    int i = 0;
-    for (int x = 0; x < level.width; x++) {
-      for (int y = 0; y < level.height; y++) {
+    int mapW = level.width;
+    int mapH = level.height;
+    int tw = tileset.tileWidth * SCALE;
+    int th = tileset.tileHeight * SCALE;
+
+    for (int row = 0; row < mapH; row++) {
+      for (int col = 0; col < mapW; col++) {
+        int i = row * mapW + col;
+        int px = col * tw;
+        int py = row * th;
         g.drawImage(
             tileset.tileAtlas.getTile(level.layers.get(0).data().get(i)),
-            x * tileset.tileWidth * SCALE,
-            y * tileset.tileHeight * SCALE,
+            px,
+            py,
             tileset.tileWidth * SCALE,
             tileset.tileHeight * SCALE,
             null);
         g.drawImage(
             tileset.tileAtlas.getTile(level.layers.get(1).data().get(i)),
-            x * tileset.tileWidth * SCALE,
-            y * tileset.tileHeight * SCALE,
+            px,
+            py,
             tileset.tileWidth * SCALE,
             tileset.tileHeight * SCALE,
             null);
