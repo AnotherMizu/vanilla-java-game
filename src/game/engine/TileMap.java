@@ -38,9 +38,9 @@ public class TileMap {
       ArrayList<Integer> data) {
   }
 
-  public TileMap(String mapPath) {
+  public TileMap(String resourcePath) {
     try {
-      Element root = Utils.loadXML(mapPath);
+      Element root = Utils.loadXML(resourcePath);
       NodeList layerNodes = root.getElementsByTagName("layer");
       ArrayList<Layer> layers = new ArrayList<Layer>();
 
@@ -61,7 +61,7 @@ public class TileMap {
       this.tileheight = Integer.parseInt(root.getAttribute("tileheight"));
       this.layers = layers;
     } catch (Exception e) {
-      System.err.println(e.getMessage());
+      throw new RuntimeException("Error al cargar TimeMap: " + resourcePath, e);
     }
   }
 
@@ -74,14 +74,13 @@ public class TileMap {
       parsed.add(s);
     }
 
-    System.out.println(parsed.toString());
     return parsed;
   }
 
   public static ArrayList<Integer> parseLayerData(ArrayList<String> data) {
     ArrayList<Integer> dataInt = new ArrayList<Integer>();
     for (String s : data) {
-      dataInt.add(Integer.parseInt(s));
+      dataInt.add(Integer.parseInt(s) - 1);
     }
     return dataInt;
   }
