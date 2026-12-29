@@ -1,4 +1,4 @@
-package game.world;
+package game.engine;
 
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
@@ -27,30 +27,27 @@ public class TileAtlas {
 
   private final int cols;
   private final int rows;
-  private final int[][] tiles;
+  private final BufferedImage[] tiles;
 
   public TileAtlas(String resourcePath) {
     BufferedImage img = loadAsARGB(resourcePath); // sirve para traer la imagen
     this.cols = img.getWidth() / TILE_SIZE;
     this.rows = img.getHeight() / TILE_SIZE;
-    this.tiles = new int[cols * rows][TILE_SIZE * TILE_SIZE];
+    this.tiles = new BufferedImage[cols * rows];
 
     for (int ty = 0; ty < rows; ty++) {
       for (int tx = 0; tx < cols; tx++) {
         int id = ty * cols + tx;
-        img.getRGB(
+        tiles[id] = img.getSubimage(
             tx * TILE_SIZE,
             ty * TILE_SIZE,
             TILE_SIZE,
-            TILE_SIZE,
-            tiles[id],
-            0,
             TILE_SIZE);
       }
     }
   }
 
-  public int[] getTile(int id) {
+  public BufferedImage getTile(int id) {
     if (id < 0 || id >= tiles.length) {
       throw new IndexOutOfBoundsException(
           "Tile ID fuera de rango: " + id + " (max: " + (tiles.length - 1) + ")");

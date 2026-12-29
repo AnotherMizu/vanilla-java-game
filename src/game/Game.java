@@ -2,13 +2,11 @@ package game;
 
 import java.awt.Graphics2D;
 import java.awt.Image;
-import java.awt.image.BufferedImage;
-import java.awt.image.BufferedImageFilter;
 
 import game.engine.KeyHandler;
 import game.engine.TileMap;
 import game.player.Player;
-import game.world.TileAtlas;
+import game.engine.TileAtlas;
 
 /**
  * Game
@@ -46,25 +44,8 @@ public class Game {
     this.tileAtlas = new TileAtlas("/tilesets/test_tiles.png");
     this.currentLevel = 0;
     this.player = new Player(10, 100);
-    this.singleTile = buildTileImage(73);
+    this.singleTile = tileAtlas.getTile(73);
   };
-
-  public BufferedImage buildTileImage(int id) {
-    int[] pixels = tileAtlas.getTile(id);
-    BufferedImage img = new BufferedImage(
-        TileAtlas.TILE_SIZE,
-        tileAtlas.TILE_SIZE,
-        BufferedImage.TYPE_INT_ARGB);
-    img.setRGB(
-        0,
-        0,
-        TileAtlas.TILE_SIZE,
-        tileAtlas.TILE_SIZE,
-        pixels,
-        0,
-        tileAtlas.TILE_SIZE);
-    return img;
-  }
 
   public void update() {
     keyH.update();
