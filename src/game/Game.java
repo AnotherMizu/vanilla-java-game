@@ -4,9 +4,8 @@ import java.awt.Graphics2D;
 import java.awt.Image;
 
 import game.engine.KeyHandler;
-import game.engine.TileMap;
+import game.engine.Tileset;
 import game.player.Player;
-import game.engine.TileAtlas;
 
 /**
  * Game
@@ -32,19 +31,17 @@ public class Game {
 
   public KeyHandler keyH;
   public Player player;
-  public TileMap level;
   public int currentLevel;
-  public TileAtlas tileAtlas;
+  public Tileset tileset;
 
   public Image singleTile;
 
   public Game() {
     this.keyH = new KeyHandler();
-    this.level = new TileMap("/maps/map_01.tmx");
-    this.tileAtlas = new TileAtlas("/tilesets/test_tiles.png");
+    this.tileset = new Tileset("/tilesets/tileset_128.xml");
     this.currentLevel = 0;
     this.player = new Player(10, 100);
-    this.singleTile = tileAtlas.getTile(73);
+    this.singleTile = tileset.tileAtlas.getTile(35);
   };
 
   public void update() {
