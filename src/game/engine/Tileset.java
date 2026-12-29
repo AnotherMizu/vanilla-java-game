@@ -26,6 +26,7 @@ public class Tileset {
   public int tileHeight;
   public int tileCount;
   public int columns;
+  public int rows;
   public Tile[] tiles;
   public ImageData imageData;
   public TileAtlas tileAtlas;
@@ -39,6 +40,7 @@ public class Tileset {
       this.tileHeight = getAtrInteger(root, "tileheight");
       this.tileCount = getAtrInteger(root, "tilecount");
       this.columns = getAtrInteger(root, "columns");
+      this.rows = this.tileCount / this.columns;
 
       NodeList imageNodes = root.getElementsByTagName("image");
       if (imageNodes.getLength() == 0) {

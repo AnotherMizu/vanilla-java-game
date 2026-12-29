@@ -36,7 +36,10 @@ public class TileAtlas {
   }
 
   public BufferedImage getTile(int id) {
-    if (id < 0 || id >= tiles.length) {
+    if (id < 0) {
+      return null;
+    }
+    if (id >= tiles.length) {
       throw new IndexOutOfBoundsException(
           "Tile ID fuera de rango: " + id + " (max: " + (tiles.length - 1) + ")");
     }

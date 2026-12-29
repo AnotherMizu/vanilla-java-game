@@ -19,6 +19,7 @@ public class GamePanel extends JPanel implements Runnable {
   Thread gameThread;
 
   Game game;
+  int fps;
 
   public GamePanel(Game game) {
     this.game = game;
@@ -63,7 +64,7 @@ public class GamePanel extends JPanel implements Runnable {
       }
 
       if (timer >= 1_000_000_000L) {
-        System.out.println("FPS: " + drawCount);
+        this.fps = drawCount;
         drawCount = 0;
         timer = 0;
       }
@@ -76,6 +77,7 @@ public class GamePanel extends JPanel implements Runnable {
     Graphics2D g2 = (Graphics2D) g;
     g2.setColor(Color.white);
     game.draw(g2);
+    g2.drawString("FPS: " + fps, 0, 10);
     g2.dispose();
   }
 }

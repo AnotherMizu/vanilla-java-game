@@ -1,9 +1,9 @@
 package game;
 
 import java.awt.Graphics2D;
-import java.awt.Image;
 
 import game.engine.KeyHandler;
+import game.engine.TileMap;
 import game.engine.Tileset;
 import game.player.Player;
 
@@ -34,14 +34,16 @@ public class Game {
   public int currentLevel;
   public Tileset tileset;
 
-  public Image singleTile;
+  public TileMap level;
 
   public Game() {
     this.keyH = new KeyHandler();
+    this.level = new TileMap("/tilemaps/mapa_de_prueba.tmx");
     this.tileset = new Tileset("/tilesets/tileset_128.xml");
     this.currentLevel = 0;
     this.player = new Player(10, 100);
-    this.singleTile = tileset.tileAtlas.getTile(35);
+
+    System.out.println(level.layers.get(1).data().toString());
   };
 
   public void update() {
@@ -50,7 +52,26 @@ public class Game {
   }
 
   public void draw(Graphics2D g) {
+    int i = 0;
+    for (int x = 0; x < level.width; x++) {
+      for (int y = 0; y < level.height; y++) {
+        g.drawImage(
+            tileset.tileAtlas.getTile(level.layers.get(0).data().get(i)),
+            x * tileset.tileWidth * SCALE,
+            y * tileset.tileHeight * SCALE,
+            tileset.tileWidth * SCALE,
+            tileset.tileHeight * SCALE,
+            null);
+        g.drawImage(
+            tileset.tileAtlas.getTile(level.layers.get(1).data().get(i)),
+            x * tileset.tileWidth * SCALE,
+            y * tileset.tileHeight * SCALE,
+            tileset.tileWidth * SCALE,
+            tileset.tileHeight * SCALE,
+            null);
+        i++;
+      }
+    }
     g.fillRect(player.x, player.y, TILE_SIZE, TILE_SIZE);
-    g.drawImage(this.singleTile, 100, 100, TILE_SIZE, TILE_SIZE, null);
   }
 }

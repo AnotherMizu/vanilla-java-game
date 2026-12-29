@@ -80,7 +80,7 @@ public class TileMap {
   public static ArrayList<Integer> parseLayerData(ArrayList<String> data) {
     ArrayList<Integer> dataInt = new ArrayList<Integer>();
     for (String s : data) {
-      dataInt.add(Integer.parseInt(s));
+      dataInt.add(Integer.parseInt(s) - 1);
     }
     return dataInt;
   }
