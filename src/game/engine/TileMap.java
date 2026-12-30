@@ -1,6 +1,7 @@
 package game.engine;
 
 import java.util.ArrayList;
+import game.engine.utils.XML;
 
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
@@ -8,8 +9,7 @@ import org.w3c.dom.NodeList;
 /**
  * TileMap
  *
- * TODO: cambiarle el nombre? es medio confuso.
- * Es un mapa o nivel del juego
+ * Es un mapa o nivel del juego, se compone de una o varias capas (layers)
  */
 public class TileMap {
   public int width;
@@ -32,6 +32,7 @@ public class TileMap {
    * Layer
    */
   public record Layer(
+      int id,
       String name,
       int width,
       int height,
@@ -40,7 +41,7 @@ public class TileMap {
 
   public TileMap(String resourcePath) {
     try {
-      Element root = Utils.loadXML(resourcePath);
+      Element root = XML.loadXML(resourcePath);
       NodeList layerNodes = root.getElementsByTagName("layer");
       ArrayList<Layer> layers = new ArrayList<Layer>();
 
@@ -48,17 +49,18 @@ public class TileMap {
         Element e = (Element) layerNodes.item(i);
         ArrayList<Integer> data = parseLayerData(parseCSV(e.getTextContent()));
         Layer layer = new Layer(
-            e.getAttribute("name"),
-            Integer.parseInt(e.getAttribute("width")),
-            Integer.parseInt(e.getAttribute("height")),
+            XML.getInt(e, "id"),
+            XML.getString(e, "name"),
+            XML.getInt(e, "width"),
+            XML.getInt(e, "height"),
             data);
         layers.add(layer);
       }
 
-      this.width = Integer.parseInt(root.getAttribute("width"));
-      this.height = Integer.parseInt(root.getAttribute("height"));
-      this.tilewidth = Integer.parseInt(root.getAttribute("tilewidth"));
-      this.tileheight = Integer.parseInt(root.getAttribute("tileheight"));
+      this.width = XML.getInt(root, "width");
+      this.height = XML.getInt(root, "height");
+      this.tilewidth = XML.getInt(root, "tilewidth");
+      this.tileheight = XML.getInt(root, "tileheight");
       this.layers = layers;
     } catch (Exception e) {
       throw new RuntimeException("Error al cargar TimeMap: " + resourcePath, e);

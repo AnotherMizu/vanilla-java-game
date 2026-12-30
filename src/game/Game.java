@@ -26,8 +26,8 @@ public class Game {
   // TODO: no me gusta mucho que esto esté definido por filas y columnas, tal vez
   // dejar que la ventana sea de cualquier tamaño y aumentar la SCALE para que
   // coincida??
-  public static final int SCREEN_WIDTH = TILE_SIZE * MAX_SCREEN_COL;
-  public static final int SCREEN_HEIGTH = TILE_SIZE * MAX_SCREEN_ROW;
+  public static final int SCREEN_WIDTH = TILE_SIZE * MAX_SCREEN_COL + 100;
+  public static final int SCREEN_HEIGTH = TILE_SIZE * MAX_SCREEN_ROW + 100;
 
   public static final int FPS = 60;
   public static final double STEP = 1_000_000_000.0 / FPS;
