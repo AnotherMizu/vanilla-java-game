@@ -7,30 +7,24 @@ import java.io.InputStream;
 import javax.imageio.ImageIO;
 
 public class TileAtlas {
-  public static final int EMPTY = 0; // esto es 0,0 porque esa casilla esta vacia
-  public static final String BASE_DIR = "/tilesets";
-
   private final int cols;
   private final int rows;
   private final BufferedImage[] tiles;
 
-  // TODO: pasar solo los parametros que necesita uno por uno, en lugar de pasar
-  // un Tileset para que sea mas generico y no tener que usar un Tileset para
-  // cargar un TileAtlas???
-  public TileAtlas(Tileset ts) {
-    BufferedImage img = loadAsARGB(BASE_DIR + "/" + ts.imageData.source()); // sirve para traer la imagen
-    this.cols = img.getWidth() / ts.tileWidth;
-    this.rows = img.getHeight() / ts.tileHeight;
+  public TileAtlas(int tileWidth, int tileHeight, String sourceDir) {
+    BufferedImage img = loadAsARGB(sourceDir); // sirve para traer la imagen
+    this.cols = img.getWidth() / tileWidth;
+    this.rows = img.getHeight() / tileHeight;
     this.tiles = new BufferedImage[cols * rows];
 
     for (int ty = 0; ty < rows; ty++) {
       for (int tx = 0; tx < cols; tx++) {
         int id = ty * cols + tx;
         tiles[id] = img.getSubimage(
-            tx * ts.tileWidth,
-            ty * ts.tileHeight,
-            ts.tileWidth,
-            ts.tileHeight);
+            tx * tileWidth,
+            ty * tileHeight,
+            tileWidth,
+            tileHeight);
       }
     }
   }

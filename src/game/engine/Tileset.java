@@ -2,6 +2,7 @@ package game.engine;
 
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
+import game.engine.utils.XML;
 
 /**
  * Tileset
@@ -31,15 +32,17 @@ public class Tileset {
   public ImageData imageData;
   public TileAtlas tileAtlas;
 
+  public final String TILE_ATLAS_DIR = "/tilesets";
+
   public Tileset(String filePath) {
     try {
-      Element root = Utils.loadXML(filePath);
+      Element root = XML.loadXML(filePath);
 
-      this.name = getAtrString(root, "name");
-      this.tileWidth = getAtrInteger(root, "tilewidth");
-      this.tileHeight = getAtrInteger(root, "tileheight");
-      this.tileCount = getAtrInteger(root, "tilecount");
-      this.columns = getAtrInteger(root, "columns");
+      this.name = XML.getString(root, "name");
+      this.tileWidth = XML.getInt(root, "tilewidth");
+      this.tileHeight = XML.getInt(root, "tileheight");
+      this.tileCount = XML.getInt(root, "tilecount");
+      this.columns = XML.getInt(root, "columns");
       this.rows = this.tileCount / this.columns;
 
       NodeList imageNodes = root.getElementsByTagName("image");
@@ -48,11 +51,11 @@ public class Tileset {
       }
       Element image = (Element) imageNodes.item(0);
       this.imageData = new ImageData(
-          getAtrString(image, "source"),
-          getAtrInteger(image, "width"),
-          getAtrInteger(image, "height"));
+          XML.getString(image, "source"),
+          XML.getInt(image, "width"),
+          XML.getInt(image, "height"));
 
-      this.tileAtlas = new TileAtlas(this);
+      this.tileAtlas = new TileAtlas(tileWidth, tileHeight, TILE_ATLAS_DIR + "/" + imageData.source());
 
       NodeList tiles = root.getElementsByTagName("tile");
       for (int i = 0; i < tiles.getLength(); i++) {
@@ -68,19 +71,4 @@ public class Tileset {
     }
   }
 
-  public String getAtrString(Element e, String name) {
-    String str = e.getAttribute(name);
-    if (str == "") {
-      throw new RuntimeException("XML atribute empty: " + name);
-    }
-    return str;
-  }
-
-  public int getAtrInteger(Element e, String name) {
-    String str = e.getAttribute(name);
-    if (str == "") {
-      throw new RuntimeException("XML atribute empty: " + name);
-    }
-    return Integer.parseInt(str);
-  }
 }
