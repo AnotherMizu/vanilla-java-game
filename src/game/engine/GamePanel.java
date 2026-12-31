@@ -23,6 +23,7 @@ public class GamePanel extends JPanel implements Runnable {
 
   public GamePanel(Game game) {
     this.game = game;
+
     this.setPreferredSize(new Dimension(Game.SCREEN_WIDTH, Game.SCREEN_HEIGTH));
     this.setBackground(Color.black);
     this.setDoubleBuffered(true);
@@ -73,11 +74,20 @@ public class GamePanel extends JPanel implements Runnable {
 
   @Override
   public void paintComponent(Graphics g) {
+    int scale = Math.min(this.getWidth() / 20, this.getHeight() / 15);
+    int outW = this.game.level.width * scale;
+    int outH = this.game.level.height * scale;
+
     super.paintComponent(g);
     Graphics2D g2 = (Graphics2D) g;
     g2.setColor(Color.white);
-    game.draw(g2);
+
+    // dibujar el escenario y escalarlo al tamaño del panel
+    g.drawImage(
+        game.draw(),
+        0, 0,
+        outW, outH,
+        null);
     g2.drawString("FPS: " + fps, 0, 10);
-    g2.dispose();
   }
 }

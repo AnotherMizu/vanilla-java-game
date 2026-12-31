@@ -11,7 +11,7 @@ public class Window extends JFrame {
   // Inicializa la ventana con sus propiedades
   public Window() {
     this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-    this.setResizable(false);
+    this.setResizable(true);
     this.setTitle("Game title");
     this.setLocationRelativeTo(null);
   }

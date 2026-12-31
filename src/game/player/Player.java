@@ -1,30 +1,27 @@
 package game.player;
 
-import java.util.Arrays;
-
 import game.engine.KeyHandler;
 
 /**
  * Player
  */
 public class Player {
-  public int x, y, velY = 10, velX = 10;
-  public int ancho = 16, alto = 16;
+  public int x = 20, y = 20, velY = 10, velX = 10;
+  public int width = 16, height = 16;
   public boolean enSuelo;
   public int color = 0xffd700;
-  public int[] pixels;
 
   public final int FUERZA_SALTO = 20;
   public final int GRAVEDAD_CAIDA = 1;
   public final int GRAVEDAD_SUBIDA = 1;
   public final int VEL_MAX_CAIDA = 10;
 
-  public Player(int x, int y) {
-    this.x = x;
-    this.y = y;
-    pixels = new int[this.ancho * this.alto];
+  // piso temporal, mientras implementamos las colisiones
+  public final int PIXEL_HEIGTH = 16;
+  public int floorHeight = 13 * PIXEL_HEIGTH;
+
+  public Player() {
     this.enSuelo = true;
-    Arrays.fill(this.pixels, this.color);
   }
 
   public void update(KeyHandler input) {
@@ -32,10 +29,6 @@ public class Player {
     saltar(input);
     aplicarGravedad(input);
     moverColisionarEnY(input);
-  }
-
-  public int getPixel(int x, int y) {
-    return this.pixels[y * this.ancho + x];
   }
 
   public void moverHorizontal(KeyHandler input) {
@@ -67,9 +60,10 @@ public class Player {
   }
 
   public void moverColisionarEnY(KeyHandler input) {
+
     this.y += this.velY;
-    if (this.y >= 300) {
-      this.y = 300;
+    if (this.y >= floorHeight) {
+      this.y = floorHeight;
       this.enSuelo = true;
       this.velY = 0;
     }
