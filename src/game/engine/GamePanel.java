@@ -75,8 +75,8 @@ public class GamePanel extends JPanel implements Runnable {
   @Override
   public void paintComponent(Graphics g) {
     int scale = Math.min(this.getWidth() / 20, this.getHeight() / 15);
-    int outW = this.game.tilemap.width * scale;
-    int outH = this.game.tilemap.height * scale;
+    int outW = game.level.tilemap.width * scale;
+    int outH = game.level.tilemap.height * scale;
 
     super.paintComponent(g);
     Graphics2D g2 = (Graphics2D) g;

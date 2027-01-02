@@ -112,4 +112,8 @@ public class TileMap {
     return img;
   }
 
+  public BufferedImage getTile(int id) {
+    return this.tileset.tileAtlas.getTile(layers.getFirst().data().get(id));
+  }
+
 }

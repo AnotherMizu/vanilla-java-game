@@ -45,7 +45,7 @@ public class TileAtlas {
   }
 
   private BufferedImage loadAsARGB(String path) {
-    try (InputStream in = TileAtlas.class.getResourceAsStream(path)) {
+    try (InputStream in = this.getClass().getResourceAsStream(path)) {
       if (in == null) {
         throw new IllegalStateException("No se encontró el atlas en el classpath: " + path);
       }

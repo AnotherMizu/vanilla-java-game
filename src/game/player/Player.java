@@ -1,12 +1,16 @@
 package game.player;
 
+import java.awt.Graphics;
+
 import game.engine.KeyHandler;
+import game.engine.TileMap;
+import game.engine.Tileset;
 
 /**
  * Player
  */
 public class Player {
-  public int x = 20, y = 20, velY = 10, velX = 10;
+  public int x = 20, y = 20, velY = 5, velX = 5;
   public int width = 16, height = 16;
   public boolean enSuelo;
   public int color = 0xffd700;
@@ -20,7 +24,12 @@ public class Player {
   public final int PIXEL_HEIGTH = 16;
   public int floorHeight = 13 * PIXEL_HEIGTH;
 
-  public Player() {
+  public TileMap tilemap;
+  int timer = 0;
+  int currentTile = 0;
+
+  public Player(Tileset tileset) {
+    this.tilemap = new TileMap("/tilemaps/player.tmx", tileset);
     this.enSuelo = true;
   }
 
@@ -29,6 +38,20 @@ public class Player {
     saltar(input);
     aplicarGravedad(input);
     moverColisionarEnY(input);
+    timer++;
+  }
+
+  public void draw(Graphics g) {
+    g.drawImage(tilemap.getTile(currentTile), x, y, null);
+
+    if (timer > 10) {
+      timer = 0;
+      if (currentTile == 3) {
+        currentTile = 0;
+      } else {
+        currentTile++;
+      }
+    }
   }
 
   public void moverHorizontal(KeyHandler input) {
@@ -60,7 +83,6 @@ public class Player {
   }
 
   public void moverColisionarEnY(KeyHandler input) {
-
     this.y += this.velY;
     if (this.y >= floorHeight) {
       this.y = floorHeight;
