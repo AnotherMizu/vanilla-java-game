@@ -1,5 +1,7 @@
 package game.engine;
 
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import game.engine.utils.XML;
 
@@ -12,21 +14,14 @@ import org.w3c.dom.NodeList;
  * Es un mapa o nivel del juego, se compone de una o varias capas (layers)
  */
 public class TileMap {
-  public int width;
-  public int height;
-  public int tilewidth;
-  public int tileheight;
+  public int width; // cuántos tiles de ancho
+  public int height; // cuántos tiles de alto
+  public int tileWidth; // ancho en pixeles de cada tile
+  public int tileHeight; // alto en pixeles de cada tile
+  public int pixelWidth; // width * tilewidth
+  public int pixelHeight; // height * tileheight
+  public Tileset tileset;
   public ArrayList<Layer> layers;
-
-  /**
-   * Tileset
-   */
-  public record Tileset(
-      int columns,
-      int tileheight,
-      int tilecount,
-      String image) {
-  }
 
   /**
    * Layer
@@ -39,7 +34,8 @@ public class TileMap {
       ArrayList<Integer> data) {
   }
 
-  public TileMap(String resourcePath) {
+  public TileMap(String resourcePath, Tileset tileset) {
+    this.tileset = tileset;
     try {
       Element root = XML.loadXML(resourcePath);
       NodeList layerNodes = root.getElementsByTagName("layer");
@@ -59,8 +55,10 @@ public class TileMap {
 
       this.width = XML.getInt(root, "width");
       this.height = XML.getInt(root, "height");
-      this.tilewidth = XML.getInt(root, "tilewidth");
-      this.tileheight = XML.getInt(root, "tileheight");
+      this.tileWidth = XML.getInt(root, "tilewidth");
+      this.tileHeight = XML.getInt(root, "tileheight");
+      this.pixelWidth = this.width * this.tileWidth;
+      this.pixelHeight = this.height * this.tileHeight;
       this.layers = layers;
     } catch (Exception e) {
       throw new RuntimeException("Error al cargar TimeMap: " + resourcePath, e);
@@ -85,6 +83,33 @@ public class TileMap {
       dataInt.add(Integer.parseInt(s) - 1);
     }
     return dataInt;
+  }
+
+  public BufferedImage rasterMap() {
+    BufferedImage img = new BufferedImage(pixelWidth, pixelHeight, BufferedImage.TYPE_INT_ARGB);
+    Graphics2D g = img.createGraphics();
+
+    for (int row = 0; row < height; row++) {
+      for (int col = 0; col < width; col++) {
+        int i = row * width + col;
+        int px = col * tileWidth;
+        int py = row * tileHeight;
+        // se dibujan las capas en orden. Esto podría generar bugs si las capas no
+        // llegan a estar en el orden correcto saliendo del editor
+        for (Layer layer : this.layers) {
+          g.drawImage(
+              tileset.tileAtlas.getTile(layer.data().get(i)),
+              px,
+              py,
+              tileWidth,
+              tileHeight,
+              null);
+        }
+        i++;
+      }
+    }
+    g.dispose();
+    return img;
   }
 
 }

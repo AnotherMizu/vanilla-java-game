@@ -52,14 +52,14 @@ public class GamePanel extends JPanel implements Runnable {
 
       if (delta >= 1) {
         game.update();
-        repaint();
+        this.repaint();
         delta--;
         drawCount++;
       } else {
         try {
           long sleepNs = (long) ((1 - delta) * Game.STEP);
           Thread.sleep(sleepNs / 1_000_000, (int) (sleepNs % 1_000_000));
-        } catch (Exception e) {
+        } catch (InterruptedException e) {
           Thread.currentThread().interrupt();
         }
       }
@@ -75,8 +75,8 @@ public class GamePanel extends JPanel implements Runnable {
   @Override
   public void paintComponent(Graphics g) {
     int scale = Math.min(this.getWidth() / 20, this.getHeight() / 15);
-    int outW = this.game.level.width * scale;
-    int outH = this.game.level.height * scale;
+    int outW = this.game.tilemap.width * scale;
+    int outH = this.game.tilemap.height * scale;
 
     super.paintComponent(g);
     Graphics2D g2 = (Graphics2D) g;
